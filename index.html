@@ -1,11 +1,21 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MEDUSA Remote - Suporte pelo navegador</title>
-<link rel="icon" href="8-favicon.svg"><link rel="stylesheet" href="4-style.css">
-<style>.chead{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;flex:none}.cbadge{background:#ff4d6d;color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700}.cmin{margin-left:auto;padding:2px 12px;font-size:15px;line-height:1.2}.chat.collapsed .msgs,.chat.collapsed .cin,.chat.collapsed #files{display:none}.chat.collapsed{height:auto!important;flex:none!important}#side.collapsed{width:128px!important}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEDUSA Remote - Suporte pelo navegador</title>
+<link rel="icon" href="8-favicon.svg">
+<link rel="stylesheet" href="4-style.css">
+<style>
+.chead{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;flex:none}.cbadge{background:#ff4d6d;color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700}.cmin{margin-left:auto;padding:2px 12px;font-size:15px;line-height:1.2}.chat.collapsed .msgs,.chat.collapsed .cin,.chat.collapsed #files{display:none}.chat.collapsed{height:auto!important;flex:none!important}#side.collapsed{width:128px!important}
 .code{font-size:40px;font-weight:700;letter-spacing:.12em;color:var(--p2);font-family:Consolas,monospace;text-shadow:0 0 30px #8b3dff88}
 .perm label{display:flex;gap:10px;align-items:center;text-align:left;margin:8px 0;font-size:14px}.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #bar{position:fixed;left:0;right:0;top:0;z-index:9;background:linear-gradient(90deg,#3a0f7a,#12002a);border-bottom:2px solid #b98cff;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:14px}
 #bar .live{width:10px;height:10px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 10px #ff4d6d;animation:p 1.2s infinite}@keyframes p{50%{opacity:.35}}#bar span.t{flex:1}
-body{overflow:auto}#sess{padding-top:60px}.wrap{max-width:560px;margin:0 auto;padding:14px}#msgs{height:240px;border:1px solid var(--line);border-radius:12px}</style>
+body{overflow:auto}#sess{padding-top:60px}.wrap{max-width:560px;margin:0 auto;padding:14px}#msgs{height:240px;border:1px solid var(--line);border-radius:12px}
+</style>
+</head>
+<body>
 <div class="top"><img src="6-logo.png"><div><b>MEDUSA REMOTE</b><br><span>SUPORTE PELO NAVEGADOR</span></div></div>
 <div id="home" class="center"><div class="mut">Passe este código para o técnico</div>
  <div class="card"><div class="code" id="code">··· ··· ···</div><div class="mut" style="margin-top:8px">O código muda a cada sessão</div><div style="margin-top:14px"><button id="copy">Copiar código</button></div></div>
@@ -43,4 +53,6 @@ body{overflow:auto}#sess{padding-top:60px}.wrap{max-width:560px;margin:0 auto;pa
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
-</script><script src="2-web.js"></script></html>
+</script><script src="2-web.js"></script>
+</body>
+</html>
