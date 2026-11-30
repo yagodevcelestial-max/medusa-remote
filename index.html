@@ -1,6 +1,7 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MEDUSA Remote - Suporte pelo navegador</title>
 <link rel="icon" href="8-favicon.svg"><link rel="stylesheet" href="4-style.css">
-<style>.code{font-size:40px;font-weight:700;letter-spacing:.12em;color:var(--p2);font-family:Consolas,monospace;text-shadow:0 0 30px #8b3dff88}
+<style>.chead{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;flex:none}.cbadge{background:#ff4d6d;color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700}.cmin{margin-left:auto;padding:2px 12px;font-size:15px;line-height:1.2}.chat.collapsed .msgs,.chat.collapsed .cin,.chat.collapsed #files{display:none}.chat.collapsed{height:auto!important;flex:none!important}#side.collapsed{width:128px!important}
+.code{font-size:40px;font-weight:700;letter-spacing:.12em;color:var(--p2);font-family:Consolas,monospace;text-shadow:0 0 30px #8b3dff88}
 .perm label{display:flex;gap:10px;align-items:center;text-align:left;margin:8px 0;font-size:14px}.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #bar{position:fixed;left:0;right:0;top:0;z-index:9;background:linear-gradient(90deg,#3a0f7a,#12002a);border-bottom:2px solid #b98cff;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:14px}
 #bar .live{width:10px;height:10px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 10px #ff4d6d;animation:p 1.2s infinite}@keyframes p{50%{opacity:.35}}#bar span.t{flex:1}
@@ -20,4 +21,26 @@ body{overflow:auto}#sess{padding-top:60px}.wrap{max-width:560px;margin:0 auto;pa
  <div class="wrap"><div class="mut" id="perm" style="text-align:center;margin-bottom:8px"></div><div class="row" style="margin-bottom:10px"><button id="sendf">Enviar arquivo</button></div><div id="files" style="font-size:12px"></div>
  <div class="chat"><div class="msgs" id="msgs"></div><div class="cin"><input type="text" id="ci" placeholder="Mensagem..."><button class="pri" id="cs">Enviar</button></div></div></div></div>
 <input type="file" id="fi" class="hidden">
-<script src="7-peerjs.min.js"></script><script src="3-p2p.js"></script><script src="2-web.js"></script></html>
+<script src="7-peerjs.min.js"></script><script src="3-p2p.js"></script><script>// Chat recolhivel: barra "Chat" com botao de minimizar e contador de mensagens novas.
+(function(){
+  function init(){
+    const chat=document.querySelector('.chat'),msgs=document.getElementById('msgs');
+    if(!chat||!msgs||chat.__fold)return;chat.__fold=1;
+    const h=document.createElement('div');h.className='chead';
+    h.innerHTML='<b>Chat</b><span class="cbadge hidden"></span><button class="cmin" type="button" title="Minimizar chat">\u2013</button>';
+    chat.insertBefore(h,chat.firstChild);
+    const badge=h.querySelector('.cbadge'),btn=h.querySelector('.cmin'),side=document.getElementById('side');let n=0;
+    const set=c=>{chat.classList.toggle('collapsed',c);if(side)side.classList.toggle('collapsed',c);
+      btn.textContent=c?'+':'\u2013';btn.title=c?'Abrir chat':'Minimizar chat';
+      if(!c){n=0;badge.classList.add('hidden');msgs.scrollTop=1e9;const v=document.getElementById('v');if(v&&document.getElementById('ci')!==document.activeElement)v.focus()}};
+    h.onclick=e=>{e.preventDefault();set(!chat.classList.contains('collapsed'))};
+    new MutationObserver(list=>{
+      if(!chat.classList.contains('collapsed'))return;
+      for(const r of list)for(const x of r.addedNodes)if(x.nodeType===1&&x.classList&&x.classList.contains('m')&&!x.classList.contains('me'))n++;
+      if(n){badge.textContent=n>9?'9+':String(n);badge.classList.remove('hidden')}
+    }).observe(msgs,{childList:true});
+    window.mrChatOpen=()=>set(false);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script><script src="2-web.js"></script></html>
